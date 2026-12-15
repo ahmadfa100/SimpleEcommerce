@@ -1,0 +1,87 @@
+<h1>Products</h1>
+
+<form class="filters" (ngSubmit)="applyFilters()">
+  <label>
+    Search by name
+    <input type="search" name="search" [(ngModel)]="searchTerm" />
+  </label>
+
+  <label>
+    Category
+    <select name="category" [(ngModel)]="selectedCategory">
+      <option value="">All categories</option>
+      @for (category of categories; track category.id) {
+        <option [value]="category.id">{{ category.name }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    Color
+    <select name="color" [(ngModel)]="selectedColor">
+      <option value="">All colors</option>
+      @for (color of colors; track color) {
+        <option [value]="color">{{ color }}</option>
+      }
+    </select>
+  </label>
+
+  <label>
+    Sort by price
+    <select name="sort" [(ngModel)]="sortOrder">
+      <option value="">Default</option>
+      <option value="asc">Lowest to highest</option>
+      <option value="desc">Highest to lowest</option>
+    </select>
+  </label>
+
+  <label>
+    Minimum price (JOD)
+    <input type="number" name="minPrice" min="0" step="0.001" [(ngModel)]="minPrice" />
+  </label>
+
+  <label>
+    Maximum price (JOD)
+    <input type="number" name="maxPrice" min="0" step="0.001" [(ngModel)]="maxPrice" />
+  </label>
+
+  <label class="checkbox">
+    <input type="checkbox" name="available" [(ngModel)]="availableOnly" />
+    Available only
+  </label>
+
+  <label class="checkbox">
+    <input type="checkbox" name="discounted" [(ngModel)]="discountedOnly" />
+    Discounted only
+  </label>
+
+  <button type="submit">Apply filters</button>
+</form>
+
+<p class="results" aria-live="polite">{{ filteredProducts.length }} products. {{ lastAdded }}</p>
+
+@if (filteredProducts.length > 0) {
+  <ul class="product-list">
+    @for (product of filteredProducts; track product.id) {
+      <li>
+        <div>
+          <a class="product-name" [routerLink]="['/products', product.id]">{{ product.name }}</a>
+          <span class="product-color">{{ product.color }}</span>
+        </div>
+        <div>
+          <strong>{{ productService.getPrice(product) | number: '1.3-3' }} JOD</strong>
+          @if (product.discount > 0) {
+            <span class="discount">{{ product.discount }}% off</span>
+          }
+        </div>
+        @if (product.isAvailable) {
+          <button type="button" (click)="addToCart(product)">Add to cart</button>
+        } @else {
+          <span class="product-color">Out of stock</span>
+        }
+      </li>
+    }
+  </ul>
+} @else {
+  <p>No products match your filters.</p>
+}

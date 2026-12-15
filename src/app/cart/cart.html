@@ -1,0 +1,50 @@
+<h1>Shopping cart</h1>
+
+@for (item of cart.items; track item.product.id) {
+  <article class="cart-item">
+    <div>
+      <h2>
+        <a [routerLink]="['/products', item.product.id]">{{ item.product.name }}</a>
+      </h2>
+      <p>{{ cart.subtotal(item) | number: '1.3-3' }} JOD</p>
+    </div>
+
+    <p class="cart-actions">
+      <button
+        type="button"
+        (click)="cart.decrease(item)"
+        [disabled]="item.quantity === 1"
+        [attr.aria-label]="'Decrease quantity of ' + item.product.name"
+      >
+        −
+      </button>
+      <span>Quantity {{ item.quantity }}</span>
+      <button
+        type="button"
+        (click)="cart.add(item.product)"
+        [attr.aria-label]="'Increase quantity of ' + item.product.name"
+      >
+        +
+      </button>
+      <button
+        type="button"
+        (click)="cart.remove(item)"
+        [attr.aria-label]="'Remove ' + item.product.name"
+        class="secondary"
+      >
+        Remove
+      </button>
+    </p>
+  </article>
+} @empty {
+  <p>Your cart is empty.</p>
+}
+
+@if (cart.items.length > 0) {
+  <p>
+    <strong>Total {{ cart.total() | number: '1.3-3' }} JOD</strong>
+  </p>
+  <a class="button" routerLink="/checkout">Go to checkout</a>
+} @else {
+  <a routerLink="/products">Browse products</a>
+}

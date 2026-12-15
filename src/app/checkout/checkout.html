@@ -1,0 +1,42 @@
+<h1>Checkout</h1>
+
+@if (cart.items.length > 0) {
+  <section>
+    <h2>Order summary</h2>
+    <ul>
+      @for (item of cart.items; track item.product.id) {
+        <li>
+          {{ item.quantity }} × {{ item.product.name }} ·
+          {{ cart.subtotal(item) | number: '1.3-3' }} JOD
+        </li>
+      }
+    </ul>
+    <p>
+      <strong>Total {{ cart.total() | number: '1.3-3' }} JOD</strong>
+    </p>
+  </section>
+
+  <section>
+    <h2>Pay with CliQ</h2>
+    @if (merchantAlias) {
+      <ol>
+        <li>Open CliQ in your banking app.</li>
+        <li>
+          Enter the merchant alias <strong>{{ merchantAlias }}</strong>.
+        </li>
+        <li>
+          Check the recipient name and send
+          <strong>{{ cart.total() | number: '1.3-3' }} JOD</strong>.
+        </li>
+      </ol>
+      <p>Check your bank app for payment confirmation.</p>
+    } @else {
+      <p>CliQ payments are unavailable until the store sets up its merchant alias.</p>
+    }
+  </section>
+
+  <p><a routerLink="/cart">Back to cart</a></p>
+} @else {
+  <p>Your cart is empty.</p>
+  <a routerLink="/products">Browse products</a>
+}
