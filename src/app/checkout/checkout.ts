@@ -8,5 +8,14 @@ import { CartService } from '../Services/cart-service';
 })
 export class Checkout {
   cart = inject(CartService);
-  merchantAlias = '';
+  purchaseComplete = false;
+
+  payWithJopacc() {
+    if (this.cart.items.length === 0) {
+      return;
+    }
+
+    this.cart.items = [];
+    this.purchaseComplete = true;
+  }
 }

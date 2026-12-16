@@ -1,24 +1,17 @@
 <p><a routerLink="/products">Back to products</a></p>
 
-@if (product; as item) {
+@if (product(); as item) {
   <section>
     <h1>{{ item.name }}</h1>
-    <p>{{ category?.name }} · {{ item.color }}</p>
     <p>{{ item.description }}</p>
+    <p>Category: {{ categoryName(item.categoryId) }}</p>
+    <p>Color: {{ item.color }}</p>
     <p>{{ item.isAvailable ? 'In stock' : 'Out of stock' }}</p>
-    <p>
-      @if (item.discount > 0) {
-        <del>{{ item.price | number: '1.3-3' }} JOD</del>
-      }
-      <strong>{{ productService.getPrice(item) | number: '1.3-3' }} JOD</strong>
-    </p>
-    <button type="button" (click)="addToCart(item)" [disabled]="!item.isAvailable">
+    <p>Before discount: {{ item.price }} JOD</p>
+    <p>After discount: {{ productService.getPrice(item).toFixed(3) }} JOD</p>
+    <button type="button" (click)="cart.add(item)">
       Add to cart
     </button>
-    @if (addedProductId === item.id) {
-      <p role="status">Added to cart. <a routerLink="/cart">View cart</a></p>
-    }
   </section>
-} @else {
-  <h1>Product not found</h1>
 }
+

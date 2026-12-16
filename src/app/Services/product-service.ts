@@ -23,6 +23,7 @@ export class ProductService {
   }
 
   getPrice(product: Product) {
-    return product.price - (product.price * product.discount / 100);
+    const discountAmount = product.price * product.discount / 100;
+    return product.price - discountAmount;
   }
 }
